@@ -12,6 +12,8 @@ import {
 import { SettingsDialog } from "@/components/settings-dialog";
 import { Separator } from "./ui/separator";
 import { Assessment, Trimester } from "@/lib/data";
+import { usePathname } from "next/navigation";
+import Link from "next/link";
 
 type AppSidebarProps = {
   assessments: Record<Trimester, Assessment[]>;
@@ -21,6 +23,8 @@ type AppSidebarProps = {
 };
 
 export function AppSidebar({ assessments, setAssessments }: AppSidebarProps) {
+  const pathname = usePathname();
+
   return (
     <>
       <SidebarHeader>
@@ -32,16 +36,20 @@ export function AppSidebar({ assessments, setAssessments }: AppSidebarProps) {
       <SidebarContent>
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton isActive={true} tooltip="Dashboard">
-              <LayoutDashboard />
-              <span>Dashboard</span>
-            </SidebarMenuButton>
+            <Link href="/" legacyBehavior passHref>
+              <SidebarMenuButton isActive={pathname === "/"} tooltip="Dashboard">
+                <LayoutDashboard />
+                <span>Dashboard</span>
+              </SidebarMenuButton>
+            </Link>
           </SidebarMenuItem>
           <SidebarMenuItem>
-            <SidebarMenuButton tooltip="Students" disabled>
-              <Users />
-              <span>Students</span>
-            </SidebarMenuButton>
+            <Link href="/students" legacyBehavior passHref>
+              <SidebarMenuButton isActive={pathname === "/students"} tooltip="Students">
+                <Users />
+                <span>Students</span>
+              </SidebarMenuButton>
+            </Link>
           </SidebarMenuItem>
         </SidebarMenu>
       </SidebarContent>

@@ -18,7 +18,7 @@ import {
   grades as initialGrades,
 } from "@/lib/data";
 
-export default function Home() {
+export default function DashboardPage() {
   const [students, setStudents] = useState<Student[]>(initialStudents);
   const [assessments, setAssessments] = useState<
     Record<Trimester, Assessment[]>
