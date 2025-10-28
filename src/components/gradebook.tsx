@@ -2,7 +2,6 @@
 
 import { useState, useMemo, useTransition } from "react";
 import {
-  assessmentsByTrimester as initialAssessments,
   students as initialStudents,
   grades as initialGrades,
   Student,
@@ -18,11 +17,17 @@ import { toast } from "@/hooks/use-toast";
 import { saveGrades } from "@/lib/actions";
 import { FileScan } from "lucide-react";
 
-export function Gradebook() {
-  const [students] = useState<Student[]>(initialStudents);
-  const [assessments, setAssessments] = useState<
-    Record<Trimester, Assessment[]>
-  >(initialAssessments);
+type GradebookProps = {
+  students: Student[];
+  setStudents: (students: Student[]) => void;
+  assessments: Record<Trimester, Assessment[]>;
+};
+
+export function Gradebook({
+  students,
+  setStudents,
+  assessments,
+}: GradebookProps) {
   const [grades, setGrades] = useState<Grade[]>(initialGrades);
   const [activeTrimester, setActiveTrimester] = useState<Trimester>(1);
   const [isPending, startTransition] = useTransition();
@@ -46,6 +51,12 @@ export function Gradebook() {
     });
   };
 
+  const handleStudentNameChange = (studentId: string, newName: string) => {
+    setStudents(
+      students.map((s) => (s.id === studentId ? { ...s, name: newName } : s))
+    );
+  };
+
   const handleSaveChanges = () => {
     startTransition(async () => {
       try {
@@ -65,10 +76,10 @@ export function Gradebook() {
   };
 
   const currentAssessments = assessments[activeTrimester];
-  
+
   const gradesForCurrentTrimester = useMemo(() => {
-    const currentAssessmentIds = new Set(currentAssessments.map(a => a.id));
-    return grades.filter(g => currentAssessmentIds.has(g.assessmentId));
+    const currentAssessmentIds = new Set(currentAssessments.map((a) => a.id));
+    return grades.filter((g) => currentAssessmentIds.has(g.assessmentId));
   }, [grades, currentAssessments]);
 
   return (
@@ -100,6 +111,7 @@ export function Gradebook() {
               assessments={currentAssessments}
               grades={gradesForCurrentTrimester}
               onGradeChange={handleGradeChange}
+              onStudentNameChange={handleStudentNameChange}
             />
           </CardContent>
         </Card>

@@ -21,6 +21,7 @@ type GradeTableProps = {
     assessmentId: string,
     score: number | null
   ) => void;
+  onStudentNameChange: (studentId: string, newName: string) => void;
 };
 
 export function GradeTable({
@@ -28,6 +29,7 @@ export function GradeTable({
   assessments,
   grades,
   onGradeChange,
+  onStudentNameChange,
 }: GradeTableProps) {
   const getGrade = (studentId: string, assessmentId: string) => {
     return grades.find(
@@ -76,7 +78,14 @@ export function GradeTable({
                   />
                   <AvatarFallback>{student.name.charAt(0)}</AvatarFallback>
                 </Avatar>
-                {student.name}
+                <Input
+                  value={student.name}
+                  onChange={(e) =>
+                    onStudentNameChange(student.id, e.target.value)
+                  }
+                  className="w-full border-none bg-transparent focus-visible:ring-0"
+                  aria-label={`Student name ${student.name}`}
+                />
               </TableCell>
               {assessments.map((assessment) => (
                 <TableCell key={assessment.id}>

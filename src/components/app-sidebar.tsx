@@ -11,8 +11,16 @@ import {
 } from "@/components/ui/sidebar";
 import { SettingsDialog } from "@/components/settings-dialog";
 import { Separator } from "./ui/separator";
+import { Assessment, Trimester } from "@/lib/data";
 
-export function AppSidebar() {
+type AppSidebarProps = {
+  assessments: Record<Trimester, Assessment[]>;
+  setAssessments: (
+    assessments: Record<Trimester, Assessment[]> | ((prev: Record<Trimester, Assessment[]>) => Record<Trimester, Assessment[]>)
+  ) => void;
+};
+
+export function AppSidebar({ assessments, setAssessments }: AppSidebarProps) {
   return (
     <>
       <SidebarHeader>
@@ -41,7 +49,10 @@ export function AppSidebar() {
         <Separator className="my-2" />
         <SidebarMenu>
           <SidebarMenuItem>
-            <SettingsDialog>
+            <SettingsDialog
+              assessments={assessments}
+              setAssessments={setAssessments}
+            >
               <SidebarMenuButton tooltip="Settings">
                 <Settings />
                 <span>Settings</span>
