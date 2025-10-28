@@ -15,6 +15,7 @@ import {
   Trimester,
   students as initialStudents,
   assessmentsByTrimester as initialAssessments,
+  grades as initialGrades,
 } from "@/lib/data";
 
 export default function Home() {
@@ -38,6 +39,7 @@ export default function Home() {
             students={students}
             setStudents={setStudents}
             assessments={assessments}
+            initialGrades={initialGrades}
           />
         </main>
       </SidebarInset>

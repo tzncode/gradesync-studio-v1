@@ -69,23 +69,25 @@ export function GradeTable({
         <TableBody>
           {students.map((student) => (
             <TableRow key={student.id}>
-              <TableCell className="sticky left-0 z-10 flex items-center gap-3 border-r bg-card font-medium">
-                <Avatar className="h-8 w-8">
-                  <AvatarImage
-                    src={student.avatar.imageUrl}
-                    alt={student.name}
-                    data-ai-hint={student.avatar.imageHint}
+              <TableCell className="sticky left-0 z-10 w-[250px] border-r bg-card font-medium">
+                <div className="flex items-center gap-3">
+                  <Avatar className="h-8 w-8">
+                    <AvatarImage
+                      src={student.avatar.imageUrl}
+                      alt={student.name}
+                      data-ai-hint={student.avatar.imageHint}
+                    />
+                    <AvatarFallback>{student.name.charAt(0)}</AvatarFallback>
+                  </Avatar>
+                  <Input
+                    value={student.name}
+                    onChange={(e) =>
+                      onStudentNameChange(student.id, e.target.value)
+                    }
+                    className="w-full border-none bg-transparent focus-visible:ring-0"
+                    aria-label={`Student name ${student.name}`}
                   />
-                  <AvatarFallback>{student.name.charAt(0)}</AvatarFallback>
-                </Avatar>
-                <Input
-                  value={student.name}
-                  onChange={(e) =>
-                    onStudentNameChange(student.id, e.target.value)
-                  }
-                  className="w-full border-none bg-transparent focus-visible:ring-0"
-                  aria-label={`Student name ${student.name}`}
-                />
+                </div>
               </TableCell>
               {assessments.map((assessment) => (
                 <TableCell key={assessment.id}>

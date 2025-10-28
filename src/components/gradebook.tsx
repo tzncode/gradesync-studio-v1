@@ -2,8 +2,6 @@
 
 import { useState, useMemo, useTransition } from "react";
 import {
-  students as initialStudents,
-  grades as initialGrades,
   Student,
   Assessment,
   Grade,
@@ -19,14 +17,16 @@ import { FileScan } from "lucide-react";
 
 type GradebookProps = {
   students: Student[];
-  setStudents: (students: Student[]) => void;
+  setStudents: (students: Student[] | ((prev: Student[]) => Student[])) => void;
   assessments: Record<Trimester, Assessment[]>;
+  initialGrades: Grade[];
 };
 
 export function Gradebook({
   students,
   setStudents,
   assessments,
+  initialGrades,
 }: GradebookProps) {
   const [grades, setGrades] = useState<Grade[]>(initialGrades);
   const [activeTrimester, setActiveTrimester] = useState<Trimester>(1);
@@ -52,8 +52,8 @@ export function Gradebook({
   };
 
   const handleStudentNameChange = (studentId: string, newName: string) => {
-    setStudents(
-      students.map((s) => (s.id === studentId ? { ...s, name: newName } : s))
+    setStudents((prevStudents) =>
+      prevStudents.map((s) => (s.id === studentId ? { ...s, name: newName } : s))
     );
   };
 
