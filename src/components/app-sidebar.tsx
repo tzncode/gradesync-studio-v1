@@ -36,20 +36,28 @@ export function AppSidebar({ assessments, setAssessments }: AppSidebarProps) {
       <SidebarContent>
         <SidebarMenu>
           <SidebarMenuItem>
-            <Link href="/" legacyBehavior passHref>
-              <SidebarMenuButton isActive={pathname === "/"} tooltip="Dashboard">
+            <SidebarMenuButton
+              asChild
+              isActive={pathname === "/"}
+              tooltip="Dashboard"
+            >
+              <Link href="/">
                 <LayoutDashboard />
                 <span>Dashboard</span>
-              </SidebarMenuButton>
-            </Link>
+              </Link>
+            </SidebarMenuButton>
           </SidebarMenuItem>
           <SidebarMenuItem>
-            <Link href="/students" legacyBehavior passHref>
-              <SidebarMenuButton isActive={pathname === "/students"} tooltip="Students">
+            <SidebarMenuButton
+              asChild
+              isActive={pathname === "/students"}
+              tooltip="Students"
+            >
+              <Link href="/students">
                 <Users />
                 <span>Students</span>
-              </SidebarMenuButton>
-            </Link>
+              </Link>
+            </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
       </SidebarContent>
